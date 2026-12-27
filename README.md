@@ -17,6 +17,7 @@ Open `http://localhost:3000`.
 - `index.html` — semantic content and all twenty studies
 - `styles.css` — responsive editorial layout, component states and reduced-motion rules
 - `script.js` — deferred vanilla JavaScript for spring physics, gestures and interactive state
+- `static-build.mjs` — dependency-free file-copy exporter for the existing Pages workflow
 - `public/images/` — original Momento product imagery
 - `public/fonts/` — self-hosted Archivo variable font and its OFL license
 
@@ -30,4 +31,4 @@ Controls include keyboard alternatives, visible focus states and live feedback w
 
 ## GitHub Pages
 
-`.github/workflows/pages.yml` checks the JavaScript and publishes a static artifact containing only the HTML, CSS, JavaScript and `public/` assets. The published site is available at `https://thecsdoctor.github.io/momento/`.
+The existing workflow runs `node static-build.mjs` and publishes `dist/public`, containing only the HTML, CSS, JavaScript and `public/` assets. The published site is available at `https://thecsdoctor.github.io/momento/`.
