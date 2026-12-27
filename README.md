@@ -1,39 +1,33 @@
-# Momento marketing site
+# Momento in motion
 
-A responsive editorial marketing site for Momento, with personal circle sign-ups, team enquiries, a browser-based voice preview and an HR allowance calculator.
+An interactive motion-design checklist for Momento, built with plain HTML, CSS and vanilla JavaScript. It includes ten motion principles, twenty working interaction studies and browser-local test progress.
 
-## Run
+## Run locally
+
+No package installation or build step is required.
 
 ```sh
-npm install
-npm run db:push
-npm run dev
+python3 -m http.server 3000
 ```
 
-The development server runs on port 3000. Create a production build with `npm run build` and serve it with `npm start`.
+Open `http://localhost:3000`.
 
-## Structure
+## Published runtime
 
-- `src/pages/Home.tsx` — page content and section composition
-- `src/components/` — hero physics, voice recorder, magnetic CTA and lead forms
-- `src/App.css` — responsive visual system and interaction styles
-- `api/leadRouter.ts` — validated sign-up and enquiry endpoints
-- `db/schema.ts` — persistent lead tables
-- `public/images/` — responsive original product imagery
+- `index.html` — semantic content and all twenty studies
+- `styles.css` — responsive editorial layout, component states and reduced-motion rules
+- `script.js` — deferred vanilla JavaScript for spring physics, gestures and interactive state
+- `public/images/` — original Momento product imagery
 - `public/fonts/` — self-hosted Archivo variable font and its OFL license
 
-## Notes
+There are no runtime libraries, framework dependencies, API calls or external asset requests. Checklist progress is stored only in the current browser's local storage and does not sync across devices. Clearing browser data resets it.
 
-The voice preview remains in the current browser tab and is not uploaded. The allowance calculator multiplies headcount by €60 and does not estimate tax savings. Sign-ups and enquiries are stored in the configured database; no email delivery is implied.
+## Motion and accessibility
+
+The studies cover squash, hold-to-confirm, magnetic physics, directional navigation, skeleton handoff, progress morphing, origin-aware menus, layout reflow, velocity tilt, liquid fill, shared-element transitions, overscroll, staggered entrances, detents, directional tabs, swipeable toasts, measured accordions, copy feedback, scroll depth and timed undo.
+
+Controls include keyboard alternatives, visible focus states and live feedback where appropriate. `prefers-reduced-motion` removes nonessential movement while preserving every interaction and all content.
 
 ## GitHub Pages
 
-The workflow in `.github/workflows/pages.yml` builds the frontend with `VITE_GITHUB_PAGES=true` and publishes `dist/public` to `https://thecsdoctor.github.io/momento/`.
-
-GitHub Pages is static, so its forms are explicitly presented as a browser-only demo. Entries stay in the visitor's local storage, are never sent to Momento, and can be cleared from the confirmation dialog. The full database-backed flow remains available when the Hono server is running.
-
-To test that build locally:
-
-```sh
-VITE_GITHUB_PAGES=true npm run build
-```
+`.github/workflows/pages.yml` checks the JavaScript and publishes a static artifact containing only the HTML, CSS, JavaScript and `public/` assets. The published site is available at `https://thecsdoctor.github.io/momento/`.
