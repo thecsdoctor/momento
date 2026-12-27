@@ -1,10 +1,10 @@
-# Momento in motion
+# Momento
 
-An interactive motion-design checklist for Momento, built with plain HTML, CSS and vanilla JavaScript. It includes ten motion principles, twenty working interaction studies and browser-local test progress.
+Momento’s editorial landing page, built with plain HTML, CSS and deferred vanilla JavaScript. The published runtime has no framework, runtime package or external asset dependency.
 
 ## Run locally
 
-No package installation or build step is required.
+No installation or build step is required:
 
 ```sh
 python3 -m http.server 3000
@@ -12,23 +12,34 @@ python3 -m http.server 3000
 
 Open `http://localhost:3000`.
 
+## Configure real launch data
+
+Edit `config.js`. Empty values intentionally leave visible placeholders and prevent submissions from being simulated.
+
+- `waitlistEndpoint`: HTTPS endpoint accepting a JSON `POST` for waitlist sign-ups
+- `teamsEnquiryEndpoint`: optional JSON `POST` endpoint for Teams enquiries
+- `teamsEmail`: fallback Teams enquiry destination; opens a pre-filled email draft when no endpoint is set
+- `voiceSampleUrl`: real 15-second voice wish audio file
+- `productImages`: verified sender, recipient and preference-vault UI captures
+- `catalogue`: design, brand, card/gift price, shipping, delivery and country rows
+- `legalName`, `legalAddress`, `contactEmail`, `privacyUrl`, `termsUrl`, `imprintUrl`: legal identity and documents
+- `vatTreatment`, `cancellationTerms`, `fulfilmentTotal`: commercial terms and complete physical fulfilment cost
+
+No testimonial, customer logo, user number, integration, infrastructure claim, catalogue price or delivery promise is fabricated. Social proof remains a marked placeholder until approved material is supplied.
+
 ## Published runtime
 
-- `index.html` — semantic content and all twenty studies
-- `styles.css` — responsive editorial layout, component states and reduced-motion rules
-- `script.js` — deferred vanilla JavaScript for spring physics, gestures and interactive state
-- `static-build.mjs` — dependency-free file-copy exporter for the existing Pages workflow
-- `public/images/` — original Momento product imagery
-- `public/fonts/` — self-hosted Archivo variable font and its OFL license
+- `index.html` — semantic landing-page content, native dialogs and accessible forms
+- `styles.css` — responsive editorial layout, liquid-glass dock, focus states and reduced-motion rules
+- `config.js` — verified launch data and endpoints, empty by default
+- `script.js` — calculator synchronisation, real POST/email flows, audio playback and purposeful motion
+- `public/images/` — original Momento studio imagery
+- `public/fonts/` — self-hosted Archivo variable font and OFL license
 
-There are no runtime libraries, framework dependencies, API calls or external asset requests. Checklist progress is stored only in the current browser's local storage and does not sync across devices. Clearing browser data resets it.
-
-## Motion and accessibility
-
-The studies cover squash, hold-to-confirm, magnetic physics, directional navigation, skeleton handoff, progress morphing, origin-aware menus, layout reflow, velocity tilt, liquid fill, shared-element transitions, overscroll, staggered entrances, detents, directional tabs, swipeable toasts, measured accordions, copy feedback, scroll depth and timed undo.
-
-Controls include keyboard alternatives, visible focus states and live feedback where appropriate. `prefers-reduced-motion` removes nonessential movement while preserving every interaction and all content.
+The waitlist implements pending, success and error states when its endpoint is configured. Teams enquiries carry the exact employee count from the single-step HR calculator. No details are saved to browser-local demo storage.
 
 ## GitHub Pages
 
-The existing workflow runs `node static-build.mjs` and publishes `dist/public`, containing only the HTML, CSS, JavaScript and `public/` assets. The published site is available at `https://thecsdoctor.github.io/momento/`.
+The existing Actions workflow runs `node static-build.mjs` and publishes `dist/public`. The exporter copies the static runtime and `public/` assets, including `.nojekyll`.
+
+Published site: `https://thecsdoctor.github.io/momento/`.
